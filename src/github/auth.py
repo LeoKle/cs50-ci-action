@@ -1,4 +1,5 @@
 import base64
+import os
 import time
 
 import jwt
@@ -34,6 +35,11 @@ class GithubAuthProvider:
         resp = requests.post(url, headers=headers)
         resp.raise_for_status()
         self.token = resp.json()["token"]
+
+        # The token is generated at runtime, so GitHub does not know to redact it.
+        # Register it as a secret so it is masked if it ever shows up in the job log.
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            print(f"::add-mask::{self.token}")
 
     def get_token(self):
         return self.token
