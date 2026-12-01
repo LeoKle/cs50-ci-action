@@ -1,3 +1,5 @@
+import sys
+
 from github.auth import GithubAuthProvider
 from github.cloner import GithubRepoCloner
 from github.commenter import GitHubPRCommenter
@@ -42,3 +44,9 @@ if __name__ == "__main__":
     commenter = GitHubPRCommenter(token=gh_token)
 
     commenter.post_comment(markdown)
+
+    # fail the workflow run if any solution does not cause the expected result
+    # problems with missing solutions only cause a warning
+    if failed > 0:
+        print(f"\n🔴 {failed} solution(s) did not behave as expected.")
+        sys.exit(1)
