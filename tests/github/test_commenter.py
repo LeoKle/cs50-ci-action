@@ -1,6 +1,5 @@
 from github import commenter as commenter_module
 from github.commenter import COMMENT_MARKER, GitHubPRCommenter
-from settings import Settings
 
 
 class FakeResponse:
@@ -15,10 +14,8 @@ class FakeResponse:
         pass
 
 
-def make_commenter(monkeypatch):
-    monkeypatch.setattr(Settings(), "github_repo", "owner/repo", raising=False)
-    monkeypatch.setattr(Settings(), "pr_number", 7, raising=False)
-    return GitHubPRCommenter(token="token")
+def make_commenter():
+    return GitHubPRCommenter(token="token", repository="owner/repo", pr_number=7)
 
 
 def comment(comment_id, body, user_type="Bot"):
@@ -40,7 +37,7 @@ def test_finds_marked_bot_comment_on_later_page(monkeypatch):
 
     monkeypatch.setattr(commenter_module.requests, "get", fake_get)
 
-    found = make_commenter(monkeypatch)._get_existing_comment()
+    found = make_commenter()._get_existing_comment()
 
     assert found["id"] == 3
     assert len(requested) == 2
@@ -53,7 +50,7 @@ def test_ignores_marker_quoted_by_human(monkeypatch):
         lambda url, **kwargs: FakeResponse([comment(1, f"> {COMMENT_MARKER}", "User")]),
     )
 
-    assert make_commenter(monkeypatch)._get_existing_comment() is None
+    assert make_commenter()._get_existing_comment() is None
 
 
 def test_updates_existing_comment_and_keeps_marker(monkeypatch):
@@ -74,7 +71,7 @@ def test_updates_existing_comment_and_keeps_marker(monkeypatch):
         lambda url, **kwargs: calls.append(("post", url, kwargs["json"])) or FakeResponse(),
     )
 
-    make_commenter(monkeypatch).post_comment("new results\n")
+    make_commenter().post_comment("new results\n")
 
     assert calls == [
         (

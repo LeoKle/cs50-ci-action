@@ -1,21 +1,18 @@
 import requests
 
-from settings import Settings
-
 COMMENT_MARKER = "<!-- cs50-ci-action -->"  # the HTML comment we identify the result comment by
 
 
 class GitHubPRCommenter:
-    def __init__(self, token, username=None):
+    def __init__(self, token: str, repository: str | None, pr_number: int | None):
         """
-        Initialize the commenter using environment and Settings.
+        Comment on `pr_number` in `repository` ("owner/repo").
         If there is no repo or PR context, commenting will be disabled.
         """
-        self.settings = Settings()
         self.token = token
         self.disabled = False
 
-        if not self.settings.github_repo or not self.settings.pr_number:
+        if not repository or not pr_number:
             print(
                 "💤 No PR context detected (missing GITHUB_REPOSITORY or PR number) "
                 "— commenting disabled."
@@ -23,8 +20,8 @@ class GitHubPRCommenter:
             self.disabled = True
             return
 
-        self.repo_owner, self.repo_name = self.settings.github_repo.split("/")
-        self.pr_number = self.settings.pr_number
+        self.repo_owner, self.repo_name = repository.split("/")
+        self.pr_number = pr_number
         self.api_base = f"https://api.github.com/repos/{self.repo_owner}/{self.repo_name}"
 
         self.headers = {

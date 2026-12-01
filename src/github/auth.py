@@ -5,18 +5,9 @@ import jwt
 import requests
 from cryptography.hazmat.primitives import serialization
 
-from settings import Settings
-
 
 class GithubAuthProvider:
-    def __init__(self, app_id=None, private_key=None, install_id=None):
-        if not app_id:
-            app_id = Settings().app_id
-        if not private_key:
-            private_key = Settings().private_key
-        if not install_id:
-            install_id = Settings().install_id
-
+    def __init__(self, app_id: int, private_key: str, install_id: int):
         private_key_bytes = base64.b64decode(private_key)
 
         private_key = serialization.load_pem_private_key(
@@ -29,7 +20,7 @@ class GithubAuthProvider:
         payload = {
             "iat": now - 60,  # issued at (backdate 1 min for clock skew)
             "exp": now + (9 * 60),  # expires after 9 minutes
-            "iss": app_id,  # GitHub App ID
+            "iss": str(app_id),  # GitHub App ID; PyJWT requires a string
         }
 
         jwt_token = jwt.encode(payload, private_key, algorithm="RS256")
