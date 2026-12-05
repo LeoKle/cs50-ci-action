@@ -270,7 +270,7 @@ wheels = [
 
 [[package]]
 name = "check50"
-version = "3.5.0"
+version = "3.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -284,9 +284,9 @@ dependencies = [
     { name = "setuptools" },
     { name = "termcolor" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/17/8a/7c7f989b6b9929167bd36893dac7cf9c028900270d33c27334491c542146/check50-3.5.0.tar.gz", hash = "sha256:dd76d06ea083cade0674c684338b49d9d8227b4846844357a51ae338b191ec9d", size = 40426, upload-time = "2026-10-13T08:26:06.845Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/39/96/ae85755e689d29309b19585fd0808dccfab5290298f359b854d7d00bc28b/check50-3.5.1.tar.gz", hash = "sha256:8a5068a894f39028f65f78a5061e778813b6a86a9a816be6557238ceeacdf15a", size = 40235, upload-time = "2026-11-26T16:23:34.343Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/28/53d2b279a032e927e4abffd2d638e77b66d972514140800a25f0d456de7f/check50-3.5.0-py3-none-any.whl", hash = "sha256:391d7b142fbc7f1ef45e35214a9fed25f077ebd9ef2d29514e3d86623108b73f", size = 44128, upload-time = "2026-10-13T08:26:05.813Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/8f/1714c4f49f269baf28c26e8319337595d0a2ff8a47d202b67f7037cfec1d/check50-3.5.1-py3-none-any.whl", hash = "sha256:9051d978d3fa43a685e9fe99a5a2162c15494a15c19d5e032f0950d56b0899b0", size = 43918, upload-time = "2026-11-26T16:23:33.148Z" },
 ]
 
 [[package]]
